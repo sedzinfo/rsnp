@@ -36,7 +36,7 @@ All scales are placed on the z axis:
 }
 }
 \examples{
-scales<-standard_normal_scales_data()
+scales <- standard_normal_scales_data()
 head(scales)
 unique(scales$scale)
 }

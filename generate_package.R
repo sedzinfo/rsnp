@@ -27,6 +27,6 @@ system("R CMD Rd2pdf . --force --no-preview --output=rsnp.pdf")
 if (.Platform$OS.type == "windows") shell.exec("rsnp.pdf") else system("evince rsnp.pdf")
 system("R CMD build . --resave-data")
 
-plot_normal(size=7)
+plot_normal(size = 7)
 
 standard_normal_scales_data()

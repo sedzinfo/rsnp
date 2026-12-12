@@ -9,8 +9,10 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.2,
-                      out.width = "100%")
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 3.2,
+  out.width = "100%"
+)
 ```
 
 A vector graphic stores the chart as shapes and text instead of pixels, so it stays sharp however

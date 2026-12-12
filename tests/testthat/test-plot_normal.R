@@ -20,8 +20,10 @@ test_that("plot_normal() draws scales of your own", {
   # tick marks only, with neither z_end nor colour
   expect_no_error(draw(plot_normal(data.frame(scale = "SCORE", z = -3:3, label = seq(20, 80, 10)))))
   # bands only, some colored
-  bands <- data.frame(scale = "LEVEL", z = c(-4, -1, 1), z_end = c(-1, 1, 4),
-                      label = c("Low", "Average", "High"), colour = c("#c74845", NA, NA))
+  bands <- data.frame(
+    scale = "LEVEL", z = c(-4, -1, 1), z_end = c(-1, 1, 4),
+    label = c("Low", "Average", "High"), colour = c("#c74845", NA, NA)
+  )
   expect_no_error(draw(plot_normal(bands)))
   # a band given from its end to its start, and a tick mark beyond z = 4
   expect_no_error(draw(plot_normal(data.frame(scale = "WIDE", z = c(1, 5), z_end = c(-1, NA), label = c("band", "5")))))
@@ -41,8 +43,10 @@ test_that("standard_normal_scales_data() has the standard scales, in order", {
   scales <- standard_normal_scales_data()
   expect_s3_class(scales, "data.frame")
   expect_named(scales, c("scale", "z", "z_end", "label", "colour"))
-  expect_equal(unique(scales$scale),
-               c("z", "T", "CUMULATIVE %", "PERCENTILE", "STEN", "STANINE", "GRADE", "IQ"))
+  expect_equal(
+    unique(scales$scale),
+    c("z", "T", "CUMULATIVE %", "PERCENTILE", "STEN", "STANINE", "GRADE", "IQ")
+  )
   expect_true(all(is.na(scales$colour)))
 })
 
@@ -85,8 +89,10 @@ test_that("labels on a fill are white or near-black, whichever stands out more",
 
 test_that("plot_normal_height() gives the height that fits the chart", {
   expect_equal(plot_normal_height(plot_normal(), 7), 3.2, tolerance = 0.03)
-  expect_equal(plot_normal_height(plot_normal(), 17.78, units = "cm"),
-               plot_normal_height(plot_normal(), 7) * 2.54)
+  expect_equal(
+    plot_normal_height(plot_normal(), 17.78, units = "cm"),
+    plot_normal_height(plot_normal(), 7) * 2.54
+  )
   scales <- standard_normal_scales_data()
   fewer <- plot_normal(scales[scales$scale %in% c("z", "T", "IQ"), ])
   expect_lt(plot_normal_height(fewer, 7), plot_normal_height(plot_normal(), 7))

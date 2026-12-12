@@ -15,5 +15,5 @@ License: GPL-3
 URL: https://sedzinfo.github.io/rsnp/, https://github.com/sedzinfo/rsnp
 BugReports: https://github.com/sedzinfo/rsnp/issues
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
