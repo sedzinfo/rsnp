@@ -11,3 +11,5 @@
 ^LICENSE$
 ^man/figures$
 ^CITATION\.cff$
+
+^TODO\.md$
