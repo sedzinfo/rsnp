@@ -55,8 +55,14 @@
 #' plot_normal(palette = "greens", mode = "dark")
 #' plot_normal(size = 5)
 #' # save it with the chart's proportions
-#' ggsave(file.path(tempdir(), "plot_normal.png"), plot_normal(), width = 7, height = 3.2)
-#' # your own scales: tick marks for a test score and bands for performance levels
+#' ggsave(
+#'   file.path(tempdir(), "plot_normal.png"),
+#'   plot_normal(),
+#'   width = 7,
+#'   height = 3.2
+#' )
+#' # your own scales: tick marks for a test score
+#' # and bands for performance levels
 #' my_scales <- rbind(
 #'   data.frame(scale = "SCORE", z = -3:3, z_end = NA, label = seq(20, 80, 10)),
 #'   data.frame(
@@ -65,10 +71,20 @@
 #'   )
 #' )
 #' plot_normal(my_scales, palette = "diverging")
-#' # start from the standard scales, drop the grades and add Wechsler scaled scores (mean 10, SD 3)
+#' # start from the standard scales, drop the grades
+#' # and add Wechsler scaled scores (mean 10, SD 3)
 #' scales <- standard_normal_scales_data()
 #' scales <- scales[scales$scale != "GRADE", ]
-#' scales <- rbind(scales, data.frame(scale = "SCALED", z = -3:3, z_end = NA, label = seq(1, 19, 3), colour = NA))
+#' scales <- rbind(
+#'   scales,
+#'   data.frame(
+#'     scale = "SCALED",
+#'     z = -3:3,
+#'     z_end = NA,
+#'     label = seq(1, 19, 3),
+#'     colour = NA
+#'   )
+#' )
 #' plot_normal(scales)
 plot_normal <- function(scales = standard_normal_scales_data(), size = 3,
                         palette = c("blues", "reds", "greens", "diverging"), mode = c("light", "dark")) {
@@ -193,7 +209,12 @@ plot_normal <- function(scales = standard_normal_scales_data(), size = 3,
 #' scales <- standard_normal_scales_data()
 #' p <- plot_normal(scales[scales$scale %in% c("z", "T", "IQ"), ])
 #' plot_normal_height(p, 7)
-#' ggsave(file.path(tempdir(), "normal.pdf"), p, width = 7, height = plot_normal_height(p, 7))
+#' ggsave(
+#'   file.path(tempdir(), "normal.pdf"),
+#'   p,
+#'   width = 7,
+#'   height = plot_normal_height(p, 7)
+#' )
 plot_normal_height <- function(plot = plot_normal(), width = 7, units = c("in", "cm", "mm")) {
   units <- match.arg(units)
   if (!is.numeric(width) || length(width) != 1 || is.na(width) || width <= 0) {

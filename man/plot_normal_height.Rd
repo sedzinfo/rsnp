@@ -40,7 +40,12 @@ plot_normal_height(plot_normal(), 17.8, units = "cm")
 scales <- standard_normal_scales_data()
 p <- plot_normal(scales[scales$scale \%in\% c("z", "T", "IQ"), ])
 plot_normal_height(p, 7)
-ggsave(file.path(tempdir(), "normal.pdf"), p, width = 7, height = plot_normal_height(p, 7))
+ggsave(
+  file.path(tempdir(), "normal.pdf"),
+  p,
+  width = 7,
+  height = plot_normal_height(p, 7)
+)
 }
 \seealso{
 \code{\link{plot_normal}}
