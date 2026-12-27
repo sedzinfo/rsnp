@@ -189,7 +189,7 @@ plot_normal(rbind(scales[scales$scale %in% c("z", "PERCENTILE"), ], nce_scale))
 A band runs from `z` to `z_end`. `qnorm()` gives the z at which a percentage of cases falls
 below, so it cuts bands that hold equal shares of cases, such as quartiles and deciles:
 
-```{r quantiles, fig.height = 2.4, fig.alt = alt("percentile, quartile and decile", ", whose bands each hold an equal share of cases and so narrow towards the mean")}
+```{r quantiles, fig.height = 2.4, fig.alt = alt("percentile, quartile and decile", ", whose bands each hold an equal share of cases and so narrow toward the mean")}
 quantile_bands <- function(name, n) {
   cuts <- qnorm(seq_len(n - 1) / n)
   data.frame(scale = name, z = c(-4, cuts), z_end = c(cuts, 4), label = seq_len(n), colour = NA)
@@ -202,7 +202,7 @@ plot_normal(rbind(
 ```
 
 Bands in the units of another scale are placed by converting their limits to z, here IQ ranges
-one standard deviation wide:
+cut at one and two standard deviations from the mean:
 
 ```{r iq-ranges, fig.height = 2.4, fig.alt = alt("percentile, IQ and IQ range", ", the IQ ranges below 70, 70 to 84, 85 to 114, 115 to 129, and 130 and above")}
 iq <- c(40, 70, 85, 115, 130, 160)
